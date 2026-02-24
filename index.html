@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>WakeBand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="time" id="statusTime">9:41</span>
+      <div class="status-icons">
+        <div class="signal-bars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <svg class="icon wifi" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <div class="battery">
+          <div class="battery-level" id="batteryLevel"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screens -->
+    <main class="screens">
+      
+      <!-- Home Screen -->
+      <section class="screen active" id="homeScreen">
+        <header class="screen-header home-header home-header-minimal">
+        </header>
+
+        <div class="screen-content">
+          <!-- Band Preview Card -->
+          <div class="card band-card" id="bandCard">
+            <div class="band-image">
+              <img src="assets/wakeband.png" alt="WakeBand" class="band-photo" id="bandPhoto">
+              <div class="band-visual band-fallback">
+                <div class="band-body-home">
+                  <div class="band-screen-home">
+                    <span class="band-chevrons">&gt;&gt;&gt;</span>
+                  </div>
+                </div>
+              </div>
+              <p class="band-greeting">Hola Leandro</p>
+              <div class="band-overlay">
+                <span class="band-status" id="bandStatus">Ready to optimize your sleep</span>
+                <span class="band-battery"><svg class="battery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M20 10v4M6 10v4"/></svg><span id="deviceBattery">78</span>%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat-card" id="sleepStatCard">
+              <div class="stat-header">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/></svg>
+                <span>SLEEP</span>
+              </div>
+              <div class="stat-value" id="sleepHours">7.8h</div>
+              <div class="stat-sub"><span id="sleepQuality">87</span>% quality</div>
+              <div class="stat-trend up">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                Avg <span id="sleepAvg">8.0</span>h
+              </div>
+            </div>
+            <div class="stat-card" id="activityStatCard">
+              <div class="stat-header">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+                <span>ACTIVITY</span>
+              </div>
+              <div class="stat-value" id="stepsCount">7.8k</div>
+              <div class="stat-sub"><span id="distanceWalked">5.9</span>km walked</div>
+              <div class="stat-trend neutral"><span id="avgBpm">67</span> bpm avg</div>
+            </div>
+          </div>
+
+          <!-- Next Event Card -->
+          <div class="card events-card" id="eventsCard">
+            <div class="events-header">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+              <span>NEXT EVENT</span>
+              <button class="add-event-btn" id="addEventBtn">+</button>
+            </div>
+            <div class="event-main" id="mainEvent">
+              <h3 id="nextEventName">Advanced Mathematics</h3>
+              <span class="event-time" id="nextEventTime">09:00</span>
+            </div>
+            <div class="events-list" id="eventsList">
+              <!-- Events will be rendered here -->
+            </div>
+            <!-- Quick alarms -->
+            <div class="quick-alarms">
+              <span class="quick-alarms-label">Alarmas rápidas</span>
+              <div class="quick-alarms-btns" id="quickAlarmsBtns">
+                <button type="button" class="quick-alarm-btn" data-offset="5">5 min</button>
+                <button type="button" class="quick-alarm-btn" data-offset="15">15 min</button>
+                <button type="button" class="quick-alarm-btn" data-offset="30">30 min</button>
+                <button type="button" class="quick-alarm-btn" data-offset="60">1 h</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sleep Screen -->
+      <section class="screen" id="sleepScreen">
+        <header class="screen-header">
+          <button class="back-btn" data-screen="homeScreen">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          </button>
+          <h1>Sleep Analysis</h1>
+          <div class="spacer"></div>
+        </header>
+
+        <div class="screen-content">
+          <!-- Sleep Score -->
+          <div class="card sleep-score-card">
+            <div class="sleep-score-ring">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#1a1a24" stroke-width="8"/>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="8" 
+                        stroke-dasharray="327" id="sleepScoreCircle" stroke-linecap="round"
+                        transform="rotate(-90 60 60)" class="score-progress"/>
+              </svg>
+              <div class="score-center">
+                <span class="score-value" id="sleepScoreValue">87%</span>
+                <span class="score-label">Sleep Quality</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sleep Stats -->
+          <div class="sleep-stats-grid">
+            <div class="sleep-stat-item" data-edit="bedtime">
+              <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l2 2v8h14v-8l2-2M5 5h14v4H5z"/></svg></span>
+              <span class="stat-val" id="bedtimeValue">23:30</span>
+              <span class="stat-lbl">Bedtime</span>
+            </div>
+            <div class="sleep-stat-item" data-edit="wakeTime">
+              <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg></span>
+              <span class="stat-val" id="wakeTimeValue">07:18</span>
+              <span class="stat-lbl">Wake up</span>
+            </div>
+            <div class="sleep-stat-item" data-edit="duration">
+              <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/></svg></span>
+              <span class="stat-val" id="durationValue">7h 48m</span>
+              <span class="stat-lbl">Duration</span>
+            </div>
+            <div class="sleep-stat-item">
+              <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg></span>
+              <span class="stat-val" id="cyclesValue">4</span>
+              <span class="stat-lbl">Cycles</span>
+            </div>
+          </div>
+
+          <!-- Card 1: Sleep Phases -->
+          <div class="card">
+            <h3 class="card-title card-title-with-icon">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/></svg>
+              SLEEP PHASES
+            </h3>
+            <div class="phases-segment-bar" id="phasesSegmentBar">
+              <div class="phase-seg deep" id="phaseSegDeep" style="width: 25%"></div>
+              <div class="phase-seg light" id="phaseSegLight" style="width: 47%"></div>
+              <div class="phase-seg rem" id="phaseSegRem" style="width: 20%"></div>
+              <div class="phase-seg awake" id="phaseSegAwake" style="width: 8%"></div>
+            </div>
+            <div class="phases-legend">
+              <div class="legend-item deep"><span class="dot deep"></span>Deep Sleep <span id="deepDuration" class="legend-duration">2h 15m</span></div>
+              <div class="legend-item light"><span class="dot light"></span>Light Sleep <span id="lightDuration" class="legend-duration">3h 45m</span></div>
+              <div class="legend-item rem"><span class="dot rem"></span>REM Sleep <span id="remDuration" class="legend-duration">1h 30m</span></div>
+            </div>
+          </div>
+
+          <!-- Card 2: Weekly Trend -->
+          <div class="card">
+            <div class="weekly-trend-header">
+              <h3 class="card-title card-title-with-icon">WEEKLY TREND</h3>
+              <span class="trend-badge positive"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>+12%</span>
+            </div>
+            <div class="weekly-trend-chart-wrap">
+              <div class="weekly-trend-yaxis">
+                <span>10</span><span>5</span><span>0</span>
+              </div>
+              <div class="weekly-trend-chart" id="weeklyTrendChart">
+                <svg viewBox="0 0 280 100" class="trend-svg" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="trendFillGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.25"/>
+                      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path id="weeklyTrendFill" fill="url(#trendFillGradient)" d=""/>
+                  <path id="weeklyTrendLine" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d=""/>
+                  <line id="weeklyTrendHoverLine" x1="0" y1="10" x2="0" y2="100" stroke="#fff" stroke-width="1" opacity="0"/>
+                  <circle id="weeklyTrendHoverDot" cx="0" cy="0" r="4" fill="#fff" opacity="0"/>
+                </svg>
+                <div class="weekly-trend-tooltip" id="weeklyTrendTooltip">
+                  <span class="weekly-tooltip-day" id="weeklyTooltipDay">Wed</span>
+                  <span class="weekly-tooltip-hours" id="weeklyTooltipHours">hours : 7.8</span>
+                </div>
+              </div>
+            </div>
+            <div class="weekly-trend-labels" id="weeklyTrendLabels">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="weekly-trend-stats">
+              <div class="trend-stat"><span class="trend-stat-label">Average</span><span class="trend-stat-value" id="weeklyAvg">7.4h</span></div>
+              <div class="trend-stat"><span class="trend-stat-label">Best</span><span class="trend-stat-value" id="weeklyBest">8.2h</span></div>
+              <div class="trend-stat"><span class="trend-stat-label">Goal</span><span class="trend-stat-value" id="weeklyGoal">8.0h</span></div>
+            </div>
+          </div>
+
+          <!-- Ideal Bedtime -->
+          <div class="card ideal-card">
+            <div class="ideal-header">
+              <h3>Ideal Bedtime</h3>
+              <span class="badge">Auto Sleep Engine</span>
+            </div>
+            <div class="ideal-time" id="idealBedtime">23:00</div>
+            <p class="ideal-desc">Based on your patterns and tomorrow's schedule</p>
+            <div class="ideal-actions">
+              <button class="btn-outline" id="keepCurrentBtn">Keep current</button>
+              <button class="btn-primary" id="useIdealBtn">Use ideal time</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Alarm Screen -->
+      <section class="screen" id="alarmScreen">
+        <header class="screen-header">
+          <button class="back-btn" data-screen="homeScreen">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          </button>
+          <h1>Alarms</h1>
+          <button class="add-btn" id="addAlarmBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </button>
+        </header>
+
+        <div class="screen-content">
+          <div id="alarmsList">
+            <!-- Alarms will be rendered here -->
+          </div>
+
+          <!-- Contextual Alarm -->
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Contextual Alarm</h3>
+              <label class="toggle small">
+                <input type="checkbox" id="contextualAlarmToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <p class="card-desc">Adjusts wake type based on your calendar</p>
+            <div class="context-options">
+              <div class="context-option" id="workDayOption">
+                <span class="context-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg></span>
+                <div class="context-text">
+                  <strong>Work/Class days</strong>
+                  <span>Dynamic, faster volume</span>
+                </div>
+                <span class="context-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              </div>
+              <div class="context-option" id="freeDayOption">
+                <span class="context-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>
+                <div class="context-text">
+                  <strong>Free days</strong>
+                  <span>Gentle, gradual light</span>
+                </div>
+                <span class="context-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sound Settings -->
+          <div class="card">
+            <h3 class="card-title">Alarm Sound</h3>
+            <div class="sound-list" id="soundList">
+              <!-- Sounds will be rendered here -->
+            </div>
+            <div class="setting-row">
+              <span>Progressive volume</span>
+              <label class="toggle small">
+                <input type="checkbox" id="progressiveVolumeToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <span>Micro-variations</span>
+              <label class="toggle small">
+                <input type="checkbox" id="microVariationsToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Early Wake Detection -->
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Early Wake Detection</h3>
+              <label class="toggle small">
+                <input type="checkbox" id="earlyWakeToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <p class="card-desc">Cancels alarm if you're already awake</p>
+          </div>
+
+          <!-- Event Validation -->
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Event Validation</h3>
+              <label class="toggle small">
+                <input type="checkbox" id="eventValidationToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <p class="card-desc">Skip alarm if calendar event is cancelled</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Screen -->
+      <section class="screen" id="settingsScreen">
+        <header class="screen-header">
+          <button class="back-btn" data-screen="homeScreen">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          </button>
+          <h1>Settings</h1>
+          <div class="spacer"></div>
+        </header>
+
+        <div class="screen-content">
+          <!-- Device -->
+          <div class="settings-section">
+            <h3 class="section-title">Device</h3>
+            <div class="card device-card" id="deviceCard">
+              <div class="device-info">
+                <div class="device-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                </div>
+                <div class="device-text">
+                  <strong id="deviceName">WakeBand Pro</strong>
+                  <span id="deviceStatus">Connected · <span id="deviceBatterySettings">78</span>% battery</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="chevron"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+          </div>
+
+          <!-- Sleep Mode -->
+          <div class="settings-section">
+            <h3 class="section-title">Sleep Mode</h3>
+            <div class="setting-item">
+              <div class="setting-text">
+                <strong>Do Not Disturb</strong>
+                <span>Auto-enable during sleep</span>
+              </div>
+              <label class="toggle small">
+                <input type="checkbox" id="dndToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-text">
+                <strong>Airplane Mode</strong>
+                <span>Disable connectivity</span>
+              </div>
+              <label class="toggle small">
+                <input type="checkbox" id="airplaneToggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-text">
+                <strong>Filter Calls</strong>
+                <span>Only favorites</span>
+              </div>
+              <label class="toggle small">
+                <input type="checkbox" id="filterCallsToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Morning Launch -->
+          <div class="settings-section">
+            <h3 class="section-title">Morning Launch</h3>
+            <p class="section-desc">Apps that open when alarm is dismissed</p>
+            <div class="apps-list" id="appsList">
+              <!-- Apps will be rendered here -->
+            </div>
+            <div class="setting-item" style="margin-top: 12px;">
+              <div class="setting-text">
+                <strong>Auto-learn apps</strong>
+                <span>Detect apps you use on wake</span>
+              </div>
+              <label class="toggle small">
+                <input type="checkbox" id="autoLearnToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Smart Home -->
+          <div class="settings-section">
+            <h3 class="section-title">Smart Home</h3>
+            <div class="setting-item clickable" id="googleHomeItem">
+              <div class="setting-text">
+                <strong>Google Home</strong>
+                <span class="connected" id="googleHomeStatus">Connected</span>
+              </div>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="chevron"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+            <div class="setting-item clickable" id="alexaItem">
+              <div class="setting-text">
+                <strong>Amazon Alexa</strong>
+                <span id="alexaStatus">Not connected</span>
+              </div>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="chevron"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+            <div class="setting-item clickable" id="wakeRoutineItem">
+              <div class="setting-text">
+                <strong>Wake Routine</strong>
+                <span id="routineDevices">Lights, Blinds, Coffee</span>
+              </div>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="chevron"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+          </div>
+
+          <!-- Calendar -->
+          <div class="settings-section">
+            <h3 class="section-title">Calendar</h3>
+            <div class="setting-item clickable" id="calendarSyncItem">
+              <div class="setting-text">
+                <strong>Calendar Sync</strong>
+                <span class="connected" id="calendarStatus">Google Calendar</span>
+              </div>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="chevron"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+            <div class="setting-item">
+              <div class="setting-text">
+                <strong>Validate Events</strong>
+                <span>Skip alarm if cancelled</span>
+              </div>
+              <label class="toggle small">
+                <input type="checkbox" id="validateEventsToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- About -->
+          <div class="settings-section">
+            <h3 class="section-title">About</h3>
+            <div class="setting-item">
+              <div class="setting-text">
+                <strong>App Version</strong>
+                <span>2.4.1</span>
+              </div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-text">
+                <strong>Firmware</strong>
+                <span id="firmwareVersion">v2.4.1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Device Detail Screen -->
+      <section class="screen" id="deviceScreen">
+        <header class="screen-header">
+          <button class="back-btn" data-screen="settingsScreen">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          </button>
+          <h1>WakeBand Pro</h1>
+          <div class="spacer"></div>
+        </header>
+
+        <div class="screen-content">
+          <div class="card device-visual-card">
+            <div class="device-band-image">
+              <img src="assets/wakeband.png" alt="WakeBand Pro" class="device-band-photo">
+            </div>
+          </div>
+
+          <div class="device-stats-grid">
+            <div class="device-stat-card">
+              <span class="device-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M20 10v4M6 10v4"/></svg></span>
+              <span class="device-stat-value" id="batteryPercent">78%</span>
+              <span class="device-stat-label">Battery</span>
+              <span class="device-stat-sub" id="batteryRemaining">~3 days left</span>
+            </div>
+            <div class="device-stat-card">
+              <span class="device-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+              <span class="device-stat-value" id="connectionStatus">Strong</span>
+              <span class="device-stat-label">Connection</span>
+              <span class="device-stat-sub">Bluetooth 5.0</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Sensors</h3>
+            <div class="sensors-list">
+              <div class="sensor-item">
+                <span><svg class="sensor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Heart Rate</span>
+                <span class="sensor-status active">Active</span>
+              </div>
+              <div class="sensor-item">
+                <span><svg class="sensor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 4-6"/></svg> Accelerometer</span>
+                <span class="sensor-status active">Active</span>
+              </div>
+              <div class="sensor-item">
+                <span><svg class="sensor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg> Temperature</span>
+                <span class="sensor-status active">Active</span>
+              </div>
+              <div class="sensor-item">
+                <span><svg class="sensor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/></svg> Sleep Detector</span>
+                <span class="sensor-status active">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Storage</h3>
+            <div class="storage-bar">
+              <div class="storage-used" id="storageUsed" style="width: 35%"></div>
+            </div>
+            <div class="storage-info">
+              <span><span id="storagePercent">35</span>% used</span>
+              <span>Alarms, holidays, preferences</span>
+            </div>
+          </div>
+
+          <button class="btn-danger" id="disconnectDeviceBtn">Disconnect Device</button>
+        </div>
+      </section>
+
+      <!-- Wake Routine Screen -->
+      <section class="screen" id="routineScreen">
+        <header class="screen-header">
+          <button class="back-btn" data-screen="settingsScreen">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          </button>
+          <h1>Wake Routine</h1>
+          <button class="add-btn" id="addRoutineStepBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </button>
+        </header>
+
+        <div class="screen-content">
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Enable Routine</h3>
+              <label class="toggle small">
+                <input type="checkbox" id="routineEnabledToggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="routine-timeline" id="routineTimeline">
+            <!-- Routine steps will be rendered here -->
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Available Devices</h3>
+            <div class="available-devices" id="availableDevices">
+              <!-- Available devices will be rendered here -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Activity Screen -->
+      <section class="screen" id="activityScreen">
+        <header class="screen-header">
+          <button class="back-btn" data-screen="homeScreen">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          </button>
+          <h1>Activity</h1>
+          <div class="spacer"></div>
+        </header>
+
+        <div class="screen-content">
+          <div class="card activity-rings-card">
+            <div class="activity-rings">
+              <svg viewBox="0 0 120 120" class="rings-svg">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#1a1a24" stroke-width="8"/>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="8" 
+                        stroke-dasharray="327" id="stepsRing" stroke-linecap="round"
+                        transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="40" fill="none" stroke="#1a1a24" stroke-width="8"/>
+                <circle cx="60" cy="60" r="40" fill="none" stroke="var(--text-secondary)" stroke-width="8" 
+                        stroke-dasharray="251" id="caloriesRing" stroke-linecap="round"
+                        transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="28" fill="none" stroke="#1a1a24" stroke-width="8"/>
+                <circle cx="60" cy="60" r="28" fill="none" stroke="var(--text-muted)" stroke-width="8" 
+                        stroke-dasharray="176" id="activeRing" stroke-linecap="round"
+                        transform="rotate(-90 60 60)"/>
+              </svg>
+            </div>
+            <div class="activity-legend">
+              <div class="activity-legend-item" data-ring="steps" tabindex="0">
+                <span class="legend-color" style="background: var(--accent)"></span>
+                <div class="legend-info">
+                  <strong><span id="activitySteps">7,800</span> / 10,000</strong>
+                  <span>Steps</span>
+                </div>
+              </div>
+              <div class="activity-legend-item" data-ring="calories" tabindex="0">
+                <span class="legend-color" style="background: var(--text-secondary)"></span>
+                <div class="legend-info">
+                  <strong><span id="activityCalories">320</span> / 500</strong>
+                  <span>Calories</span>
+                </div>
+              </div>
+              <div class="activity-legend-item" data-ring="active" tabindex="0">
+                <span class="legend-color" style="background: var(--text-muted)"></span>
+                <div class="legend-info">
+                  <strong><span id="activityMinutes">25</span> / 30</strong>
+                  <span>Active min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Heart Rate</h3>
+            <div class="heart-rate-display">
+              <span class="hr-value" id="currentHR">72</span>
+              <span class="hr-unit">bpm</span>
+            </div>
+            <div class="hr-range">
+              <span>Min: <span id="minHR">58</span></span>
+              <span>Max: <span id="maxHR">124</span></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Body Temperature</h3>
+            <div class="temp-display">
+              <span class="temp-value" id="bodyTemp">36.2</span>
+              <span class="temp-unit">°C</span>
+              <span class="temp-status normal" id="tempStatus">Normal</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Navigation Container -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-screen="homeScreen">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-screen="sleepScreen">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/></svg>
+        <span>Sleep</span>
+      </button>
+      <button class="nav-item" data-screen="activityScreen">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+        <span>Activity</span>
+      </button>
+      <button class="nav-item" data-screen="alarmScreen">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span>Alarms</span>
+      </button>
+      <button class="nav-item" data-screen="settingsScreen">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="modal">
+        <div class="modal-header">
+          <h3 id="modalTitle">Edit</h3>
+          <button class="modal-close" id="modalClose">&times;</button>
+        </div>
+        <div class="modal-content" id="modalContent">
+          <!-- Dynamic content -->
+        </div>
+        <div class="modal-actions">
+          <button class="btn-outline" id="modalCancel">Cancel</button>
+          <button class="btn-primary" id="modalSave">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
